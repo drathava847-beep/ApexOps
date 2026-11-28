@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ApexOps | Enterprise Workflow Automation</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              slateBg: '#f8fafc',
+              darkBg: '#0f172a',
+              teal: '#0d9488',
+              tealHover: '#0f766e',
+              amber: '#f59e0b',
+              border: '#e2e8f0',
+              textPrimary: '#0f172a',
+              textSecondary: '#475569'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --blue: #2563eb;
+      --blue-dark: #1d4ed8;
+      --navy: #0f172a;
+      --soft: #f4f7ff;
+      --border: #d9e3f5;
+      --muted: #64748b;
+      --amber: #f59e0b;
+    }
+
+    html { scroll-padding-top: 92px; }
+    body { background: var(--soft); color: var(--navy); }
+    .site-header { padding: 12px 16px; background: transparent; border: 0; }
+    .site-nav { max-width: 1180px; height: 64px; padding: 0 20px; border: 1px solid var(--border); border-radius: 18px; box-shadow: 0 10px 30px rgba(30, 64, 175, .06); }
+    .brand-mark { background: var(--soft) !important; color: var(--blue) !important; border: 1px solid var(--border); }
+    .brand-accent, .text-brand { color: var(--blue) !important; }
+    .primary-btn { background: var(--blue) !important; }
+    .primary-btn:hover { background: var(--blue-dark) !important; }
+    .hero-section { padding: 78px 0 54px; border: 0; text-align: center; }
+    .hero-copy { max-width: 900px; margin: 0 auto; }
+    .hero-kicker { color: var(--blue); background: var(--soft); border-color: var(--border); }
+    .hero-title { font-size: clamp(2.8rem, 6vw, 5.5rem); line-height: .98; letter-spacing: -.055em; }
+    .hero-title .highlight { color: var(--blue); }
+    .hero-description { max-width: 680px; margin: 0 auto 32px; }
+    .workflow-panel { max-width: 980px; margin: 0 auto; padding: 28px; border: 1px solid var(--border); border-radius: 24px; background: white; box-shadow: 0 24px 60px rgba(37, 99, 235, .09); }
+    .workflow-row { display: flex; align-items: center; justify-content: center; gap: 14px; }
+    .workflow-node { min-width: 176px; padding: 18px 16px; border: 1px solid var(--border); border-radius: 14px; background: white; box-shadow: 0 8px 18px rgba(15, 23, 42, .06); }
+    .workflow-node strong, .workflow-node span { display: block; }
+    .workflow-node strong { margin-top: 8px; font-size: .76rem; letter-spacing: .08em; color: var(--navy); }
+    .workflow-node span { margin-top: 4px; font-size: .76rem; color: var(--muted); }
+    .workflow-icon { width: 34px; height: 34px; margin: 0 auto; color: var(--blue); }
+    .workflow-arrow { color: #93b4f4; font-size: 1.35rem; }
+    .automation-node { min-width: 190px; padding: 22px 18px; border-color: var(--blue); background: var(--blue); color: white; }
+    .automation-node strong, .automation-node span { color: white; }
+    .automation-node .workflow-icon { color: white; }
+    .workflow-output { margin-top: 18px; }
+    .trust-strip { padding: 28px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: white; }
+    .trust-items { display: flex; justify-content: center; gap: clamp(24px, 8vw, 110px); margin-top: 18px; color: var(--blue); font-size: .72rem; font-weight: 800; letter-spacing: .16em; }
+    .section-intro { max-width: 680px; margin: 0 auto 48px; text-align: center; }
+    .section-label { color: var(--blue); font-size: .72rem; font-weight: 800; letter-spacing: .16em; }
+    .service-section { padding: 88px 0; }
+    .service-card { border-color: var(--border); border-radius: 18px; box-shadow: 0 10px 28px rgba(15, 23, 42, .045); transition: transform .2s ease, box-shadow .2s ease; }
+    .service-card:hover { transform: translateY(-4px); box-shadow: 0 18px 34px rgba(37, 99, 235, .1); }
+    .service-icon { background: var(--soft) !important; color: var(--blue) !important; }
+    .service-explore { color: var(--blue); font-size: .75rem; font-weight: 700; }
+    .service-explore a { color: inherit; }
+    .audit-section { padding: 88px 0; background: #eaf0ff; }
+    .audit-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 64px; align-items: center; }
+    .audit-copy { align-self: start; }
+    .next-steps-card { margin-top: 32px; padding: 28px; border: 1px solid var(--border); border-radius: 18px; background: white; box-shadow: 0 14px 32px rgba(37, 99, 235, .07); }
+    .next-steps-title { margin-bottom: 24px; font-size: 1.05rem; font-weight: 700; color: var(--navy); }
+    .next-step { display: grid; grid-template-columns: 34px 1fr; gap: 14px; align-items: start; }
+    .next-step + .next-step { margin-top: 22px; }
+    .step-badge { display: inline-flex; width: 34px; height: 34px; align-items: center; justify-content: center; border-radius: 999px; background: var(--blue); color: white; font-size: .85rem; font-weight: 800; }
+    .next-step p { margin: 2px 0 0; color: #475569; font-size: .9rem; line-height: 1.55; }
+    .form-card { border-color: var(--border); border-radius: 18px; box-shadow: 0 18px 44px rgba(37, 99, 235, .08); }
+    .audit-section input, .audit-section select, .audit-section textarea { background: #ffffff; border-color: var(--border); color: var(--navy); }
+    .audit-section input:focus, .audit-section select:focus, .audit-section textarea:focus { border-color: var(--blue) !important; --tw-ring-color: var(--blue) !important; }
+    .audit-submit { background: var(--blue) !important; }
+    .audit-submit:hover { background: var(--blue-dark) !important; }
+    @media (max-width: 720px) {
+      .site-header { padding: 8px; }
+      .site-nav { padding: 0 12px; }
+      .nav-links > a:not(.primary-btn) { display: none; }
+      .nav-links { gap: 4px; }
+      .hero-section { padding: 54px 0 36px; }
+      .hero-title { font-size: clamp(2.55rem, 13vw, 4rem); }
+      .workflow-panel { padding: 20px 12px; }
+      .workflow-row { flex-direction: column; }
+      .workflow-arrow { transform: rotate(90deg); }
+      .workflow-output { margin-top: 0; }
+      .trust-items { gap: 18px; flex-wrap: wrap; }
+      .service-section, .audit-section { padding: 64px 0; }
+      .audit-grid { grid-template-columns: 1fr; gap: 34px; }
+    }
+  </style>
+</head>
+<body class="bg-[#f4f7ff] text-[#0f172a] font-sans antialiased selection:bg-[#2563eb] selection:text-white">
+
+  <!-- 1. STICKY TOP NAVIGATION BAR -->
+  <header class="site-header sticky top-0 z-40 w-full">
+    <div class="site-nav mx-auto flex items-center justify-between bg-white">
+      
+      <!-- Brand Wordmark -->
+      <a href="#" class="flex items-center gap-2 text-xl font-bold tracking-tight text-[#0f172a]">
+        <div class="brand-mark w-8 h-8 rounded-lg flex items-center justify-center">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+        </div>
+        <span>Apex<span class="brand-accent">Ops</span></span>
+      </a>
+
+      <!-- Navigation Actions (NO search bar) -->
+      <div class="nav-links flex items-center gap-3 sm:gap-4">
+        <a href="#services-grid" class="px-3 py-2 text-sm font-medium text-[#475569] hover:text-[#2563eb]">Services</a>
+        <a href="#workflow" class="px-3 py-2 text-sm font-medium text-[#475569] hover:text-[#2563eb]">Process</a>
+        <button id="open-help-btn" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 text-sm font-medium text-[#475569] hover:text-[#0f172a] hover:bg-slate-100 rounded-md transition-colors">
+          <svg class="w-4 h-4 text-[#475569]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          Help Desk
+        </button>
+        <a href="#contact-section" class="primary-btn inline-flex items-center justify-center px-4 py-2 text-sm font-semibold text-white rounded-md transition-colors shadow-sm">
+          Book Consultation
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. HERO SECTION -->
+    <section class="hero-section relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="hero-copy">
+          
+          <!-- Status Pill -->
+          <div class="hero-kicker inline-flex items-center gap-2 px-3 py-1 rounded-full border text-xs font-semibold mb-6">
+            <span class="w-2 h-2 rounded-full bg-[#f59e0b]"></span>
+            Business Workflow Automation
+          </div>
+
+          <!-- Headline -->
+          <h1 class="hero-title font-extrabold text-[#0f172a] mb-6">
+            Automate Manual Business Workflows.<br /><span class="highlight">Reduce Operational Overhead.</span>
+          </h1>
+
+          <!-- Subheadline -->
+          <p class="hero-description text-lg sm:text-xl text-[#475569] leading-relaxed">
+            We architect and deploy custom API integrations, reliable reporting pipelines, and internal tools engineered to eliminate data silos and manual operational bottlenecks.
+          </p>
+
+          <!-- Dual Action Buttons -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4 mb-14">
+            <a href="#contact-section" class="primary-btn inline-flex items-center justify-center px-6 py-3.5 text-base font-semibold text-white rounded-md shadow-sm transition-colors text-center">
+              Audit Your Workflows
+            </a>
+            <a href="#services-grid" class="inline-flex items-center justify-center px-6 py-3.5 text-base font-semibold text-[#0f172a] bg-white border border-[#d9e3f5] hover:bg-[#f4f7ff] rounded-md transition-colors text-center">
+              View Live Services
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow" class="pb-14">
+      <div class="workflow-panel mx-4 sm:mx-auto">
+        <div class="workflow-row">
+          <div class="workflow-node">
+            <svg class="workflow-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 6.5A2.5 2.5 0 016.5 4h11A2.5 2.5 0 0120 6.5v11a2.5 2.5 0 01-2.5 2.5h-11A2.5 2.5 0 014 17.5v-11zM8 8h8m-8 4h5m-5 4h3" /></svg>
+            <strong>INPUT DATA</strong><span>Business Data</span>
+          </div>
+          <span class="workflow-arrow">→</span>
+          <div class="workflow-node">
+            <svg class="workflow-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M7 7h10v10H7zM4 4h3m10 0h3m-3 16h3M4 20h3M4 12h3m10 0h3" /></svg>
+            <strong>API INTEGRATION</strong><span>Connect Systems</span>
+          </div>
+          <span class="workflow-arrow">→</span>
+          <div class="workflow-node automation-node">
+            <svg class="workflow-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 2L5 13h6l-1 9 8-11h-6l1-9z" /></svg>
+            <strong>APEXOPS AUTOMATION</strong><span>Workflow Engine</span>
+          </div>
+        </div>
+        <div class="workflow-row workflow-output">
+          <div class="workflow-node">
+            <svg class="workflow-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M5 19V9m7 10V5m7 14v-7" /></svg>
+            <strong>REPORTING</strong><span>Dashboards</span>
+          </div>
+          <span class="workflow-arrow">+</span>
+          <div class="workflow-node">
+            <svg class="workflow-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M5 5h14v14H5zM8 9h8M8 13h5" /></svg>
+            <strong>INTERNAL TOOLS</strong><span>Business Outputs</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-strip">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <p class="text-sm font-semibold text-[#475569]">Built for teams that run on repeatable workflows.</p>
+        <div class="trust-items"><span>LOGISTICS</span><span>FINANCE</span><span>AGENCIES</span></div>
+      </div>
+    </section>
+
+    <!-- 3. SOLUTIONS & SERVICES GRID -->
+    <section id="services-grid" class="service-section">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="section-intro">
+          <p class="section-label mb-4">BUSINESS WORKFLOW AUTOMATION</p>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-[#0f172a] mb-4">Turn repetitive operations into automated workflows.</h2>
+          <p class="text-[#475569] text-base leading-relaxed">From system integrations to reporting and client onboarding, ApexOps connects the tools your team already uses and removes manual work.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+          
+          <!-- Card 1 -->
+          <div class="service-card bg-white p-8 rounded-lg border flex flex-col justify-between">
+            <div>
+              <div class="service-icon w-10 h-10 rounded-lg flex items-center justify-center mb-5">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold text-[#0f172a] mb-2.5">API & System Integrations</h3>
+              <p class="text-[#475569] text-sm leading-relaxed mb-6">
+                Direct, fault-tolerant connections linking your CRM, ERP, banking platforms, and custom databases to eliminate dual-entry and sync errors in real time.
+              </p>
+            </div>
+            <a href="#audit" class="service-explore block pt-4 border-t border-slate-100">Explore service <span aria-hidden="true">→</span></a>
+            <ul class="space-y-2 pt-4 border-t border-slate-100 text-xs font-medium text-[#475569]">
+              <li class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-[#2563eb]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                Stripe, QuickBooks & NetSuite synchronizations
+              </li>
+              <li class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-[#2563eb]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                Custom webhook dispatchers & rate-limit handlers
+              </li>
+            </ul>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="service-card bg-white p-8 rounded-lg border flex flex-col justify-between">
+            <div>
+              <div class="service-icon w-10 h-10 rounded-lg flex items-center justify-center mb-5">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold text-[#0f172a] mb-2.5">Document & Invoice Automation</h3>
+              <p class="text-[#475569] text-sm leading-relaxed mb-6">
+                Automated ingestion and optical structured parsing of inbound PDF vendor bills, purchase receipts, and service agreements directly into accounting tools.
+              </p>
+            </div>
+            <a href="#audit" class="service-explore block pt-4 border-t border-slate-100">Explore service <span aria-hidden="true">→</span></a>
+            <ul class="space-y-2 pt-4 border-t border-slate-100 text-xs font-medium text-[#475569]">
+              <li class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-[#2563eb]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                Structured JSON output from unstructured documents
+              </li>
+              <li class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-[#2563eb]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                Automatic matching against purchase order records
+              </li>
+            </ul>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="service-card bg-white p-8 rounded-lg border flex flex-col justify-between">
+            <div>
+              <div class="service-icon w-10 h-10 rounded-lg flex items-center justify-center mb-5">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold text-[#0f172a] mb-2.5">Executive Reporting Dashboards</h3>
+              <p class="text-[#475569] text-sm leading-relaxed mb-6">
+                Consolidation of siloed operations metrics into centralized, automated weekly reports and low-latency internal management dashboards.
+              </p>
+            </div>
+            <a href="#audit" class="service-explore block pt-4 border-t border-slate-100">Explore service <span aria-hidden="true">→</span></a>
+            <ul class="space-y-2 pt-4 border-t border-slate-100 text-xs font-medium text-[#475569]">
+              <li class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-[#2563eb]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                Scheduled email digests and Slack webhook alerts
+              </li>
+              <li class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-[#2563eb]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                Zero-lag cross-department KPI tracking
+              </li>
+            </ul>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="service-card bg-white p-8 rounded-lg border flex flex-col justify-between">
+            <div>
+              <div class="service-icon w-10 h-10 rounded-lg flex items-center justify-center mb-5">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold text-[#0f172a] mb-2.5">Automated Client Onboarding</h3>
+              <p class="text-[#475569] text-sm leading-relaxed mb-6">
+                End-to-end client intake workflows that trigger proposal dispatch, digital signature requests, project provisioning, and billing records simultaneously.
+              </p>
+            </div>
+            <a href="#audit" class="service-explore block pt-4 border-t border-slate-100">Explore service <span aria-hidden="true">→</span></a>
+            <ul class="space-y-2 pt-4 border-t border-slate-100 text-xs font-medium text-[#475569]">
+              <li class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-[#2563eb]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                DocuSign and PandaDoc automated trigger systems
+              </li>
+              <li class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-[#2563eb]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                Instant workspace, folder, and database provisioning
+              </li>
+            </ul>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 5. CONTACT & LEAD CAPTURE FORM -->
+    <section id="audit" class="audit-section">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <span id="contact-section" aria-hidden="true"></span>
+        <div class="audit-grid">
+        
+        <div class="audit-copy">
+          <p class="section-label mb-4">WORKFLOW AUDIT</p>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-[#0f172a] mb-4">
+            Find the workflows slowing your team down.
+          </h2>
+          <p class="text-[#475569] text-base leading-relaxed">
+            Submit your current tooling infrastructure and operational bottlenecks. We evaluate architecture viability and turnaround timelines within 24 business hours.
+          </p>
+          <div class="next-steps-card">
+            <h3 class="next-steps-title">What happens next</h3>
+            <div class="next-step">
+              <span class="step-badge">1</span>
+              <p>A 30-minute discovery call to understand your systems, volume and current process.</p>
+            </div>
+            <div class="next-step">
+              <span class="step-badge">2</span>
+              <p>A written automation plan covering scope, integrations, timeline and fixed pricing.</p>
+            </div>
+            <div class="next-step">
+              <span class="step-badge">3</span>
+              <p>A working proof of concept on your real data before any full rollout begins.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-card bg-white p-8 sm:p-10 rounded-lg border">
+          <form id="lead-form" class="space-y-6">
+
+            <!-- Full Name -->
+            <div>
+              <label for="name" class="block text-sm font-medium text-[#0f172a] mb-1.5">Full Name <span class="text-red-500">*</span></label>
+              <input type="text" id="name" name="name" required placeholder="e.g. Sarah Jenkins"
+                class="w-full px-3.5 py-2.5 text-sm border rounded-md placeholder-slate-400 focus:outline-none focus:ring-2 focus:border-transparent transition-shadow" />
+            </div>
+
+            <!-- Work Email -->
+            <div>
+              <label for="email" class="block text-sm font-medium text-[#0f172a] mb-1.5">Work Email <span class="text-red-500">*</span></label>
+              <input type="email" id="email" name="email" required placeholder="name@company.com"
+                class="w-full px-3.5 py-2.5 text-sm border rounded-md placeholder-slate-400 focus:outline-none focus:ring-2 focus:border-transparent transition-shadow" />
+            </div>
+
+            <!-- Company Size Dropdown -->
+            <div>
+              <label for="company-size" class="block text-sm font-medium text-[#0f172a] mb-1.5">Company Size <span class="text-red-500">*</span></label>
+              <select id="company-size" name="company_size" required
+                class="w-full px-3.5 py-2.5 text-sm border rounded-md focus:outline-none focus:ring-2 focus:border-transparent transition-shadow">
+                <option value="" disabled selected>Select company scale</option>
+                <option value="1-10">1–10 employees</option>
+                <option value="11-50">11–50 employees</option>
+                <option value="51-200">51–200 employees</option>
+                <option value="200+">200+ employees</option>
+              </select>
+            </div>
+
+            <!-- Primary Bottleneck / Project Details -->
+            <div>
+              <label for="bottleneck" class="block text-sm font-medium text-[#0f172a] mb-1.5">Primary Bottleneck / Project Details <span class="text-red-500">*</span></label>
+              <textarea id="bottleneck" name="bottleneck" rows="4" required placeholder="Describe the manual software workflows, manual data entry, or disconnected platforms you need automated..."
+                class="w-full px-3.5 py-2.5 text-sm border rounded-md placeholder-slate-400 focus:outline-none focus:ring-2 focus:border-transparent transition-shadow"></textarea>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" id="submit-btn"
+              class="audit-submit w-full py-3 px-4 text-center text-sm font-semibold text-white rounded-md shadow-sm transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2">
+              Audit My Workflow
+            </button>
+
+            <!-- Status Alert Messages -->
+            <div id="form-status" class="hidden text-sm text-center p-3 rounded-md"></div>
+
+          </form>
+        </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- 6. INTERACTIVE HELP DESK (MODAL OVERLAY) -->
+  <dialog id="help-desk-modal" class="p-0 rounded-lg shadow-xl backdrop:bg-slate-900/60 max-w-lg w-[calc(100%-2rem)] border border-[#e2e8f0] bg-white m-auto">
+    <div class="flex flex-col max-h-[85vh]">
+      
+      <!-- Modal Header -->
+      <div class="px-6 py-4 border-b border-[#e2e8f0] flex items-center justify-between">
+        <h3 class="text-base font-bold text-[#0f172a]">ApexOps Help Desk & Knowledge Base</h3>
+        <button id="close-help-btn" type="button" class="text-slate-400 hover:text-[#0f172a] transition-colors p-1" aria-label="Close dialog">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Body (Accordion FAQs & Direct Mail) -->
+      <div class="p-6 overflow-y-auto space-y-4">
+        
+        <!-- Accordion Item 1 -->
+        <div class="border border-[#e2e8f0] rounded-md overflow-hidden">
+          <button type="button" class="accordion-header w-full px-4 py-3 text-left text-sm font-semibold text-[#0f172a] bg-slate-50 hover:bg-slate-100 flex items-center justify-between transition-colors">
+            <span>What is the standard implementation timeline?</span>
+            <svg class="w-4 h-4 text-[#475569] transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="accordion-content hidden px-4 py-3 text-xs text-[#475569] leading-relaxed bg-white border-t border-[#e2e8f0]">
+            Scoping and architecture mapping occur in days 1–3. Custom API connectors and pipeline staging are usually completed, thoroughly tested, and deployed to production within 10 to 14 business days.
+          </div>
+        </div>
+
+        <!-- Accordion Item 2 -->
+        <div class="border border-[#e2e8f0] rounded-md overflow-hidden">
+          <button type="button" class="accordion-header w-full px-4 py-3 text-left text-sm font-semibold text-[#0f172a] bg-slate-50 hover:bg-slate-100 flex items-center justify-between transition-colors">
+            <span>How is security and data compliance handled?</span>
+            <svg class="w-4 h-4 text-[#475569] transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="accordion-content hidden px-4 py-3 text-xs text-[#475569] leading-relaxed bg-white border-t border-[#e2e8f0]">
+            All automations operate over end-to-end encrypted tunnels (TLS 1.3). Credentials and API tokens are managed through isolated secrets managers. We never persist or inspect sensitive business customer payload data beyond execution needs.
+          </div>
+        </div>
+
+        <!-- Accordion Item 3 -->
+        <div class="border border-[#e2e8f0] rounded-md overflow-hidden">
+          <button type="button" class="accordion-header w-full px-4 py-3 text-left text-sm font-semibold text-[#0f172a] bg-slate-50 hover:bg-slate-100 flex items-center justify-between transition-colors">
+            <span>What is your pricing and engagement model?</span>
+            <svg class="w-4 h-4 text-[#475569] transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="accordion-content hidden px-4 py-3 text-xs text-[#475569] leading-relaxed bg-white border-t border-[#e2e8f0]">
+            Projects are scoped as fixed-scope milestones based on clear functional deliverables. Retainers are available for enterprise teams requiring ongoing workflow maintenance, endpoint monitoring, and iterative enhancements.
+          </div>
+        </div>
+
+        <!-- Submit a Ticket Form -->
+        <div class="border border-[#e2e8f0] rounded-md p-4 space-y-3">
+          <h4 class="text-sm font-bold text-[#0f172a]">Submit a Support Ticket</h4>
+          <form id="ticket-form" class="space-y-2">
+            <input type="text" name="name" required placeholder="Your name"
+              class="w-full px-3 py-2 text-xs border border-[#e2e8f0] rounded-md placeholder-slate-400 focus:outline-none focus:ring-1 focus:border-[#2563eb]" />
+            <input type="email" name="email" required placeholder="your@email.com"
+              class="w-full px-3 py-2 text-xs border border-[#e2e8f0] rounded-md placeholder-slate-400 focus:outline-none focus:ring-1 focus:border-[#2563eb]" />
+            <input type="text" name="subject" required placeholder="Subject"
+              class="w-full px-3 py-2 text-xs border border-[#e2e8f0] rounded-md placeholder-slate-400 focus:outline-none focus:ring-1 focus:border-[#2563eb]" />
+            <textarea name="message" rows="3" required placeholder="Describe your issue..."
+              class="w-full px-3 py-2 text-xs border border-[#e2e8f0] rounded-md placeholder-slate-400 focus:outline-none focus:ring-1 focus:border-[#2563eb]"></textarea>
+            <button type="submit"
+              class="w-full py-2 px-3 text-xs font-semibold text-white rounded-md shadow-sm transition-colors" style="background:var(--blue)">
+              Submit Ticket
+            </button>
+            <div id="ticket-status" class="hidden text-xs text-center p-2 rounded-md"></div>
+          </form>
+        </div>
+
+        <!-- Direct Contact Link -->
+        <div class="pt-2">
+          <p class="text-xs text-[#475569]">
+            Need immediate architecture consultation? Contact direct engineering support at: 
+            <a href="mailto:support@apexops.demo" class="font-semibold text-[#0d9488] hover:underline">support@apexops.demo</a>
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-6 py-3.5 bg-slate-50 border-t border-[#e2e8f0] flex justify-end">
+        <button id="dismiss-help-btn" type="button" class="px-4 py-2 text-xs font-semibold text-[#0f172a] bg-white border border-[#e2e8f0] hover:bg-slate-100 rounded-md transition-colors">
+          Dismiss
+        </button>
+      </div>
+
+    </div>
+  </dialog>
+
+  <!-- 7. FOOTER -->
+  <footer class="bg-[#0f172a] text-white border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-8 border-b border-slate-800">
+        
+        <!-- Brand Summary -->
+        <div class="max-w-sm">
+          <div class="flex items-center gap-2 text-lg font-bold tracking-tight text-white mb-2">
+            <div class="w-7 h-7 rounded bg-slate-800 flex items-center justify-center text-[#2563eb]">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <span>Apex<span class="text-[#2563eb]">Ops</span></span>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Business workflow automation for teams that want to spend less time on repetitive work.
+          </p>
+        </div>
+
+        <!-- Navigation Anchors & Status Indicator -->
+        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6 sm:gap-8 text-xs text-slate-400 font-medium">
+          <a href="#services-grid" class="hover:text-white transition-colors">Services</a>
+          <a href="#contact-section" class="hover:text-white transition-colors">Contact</a>
+          <a href="#help-desk-modal" onclick="document.getElementById('help-desk-modal').showModal(); return false;" class="hover:text-white transition-colors">Help Desk</a>
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-slate-800 border border-slate-700 text-slate-300">
+            <span class="w-2 h-2 rounded-full bg-[#f59e0b]"></span>
+            All Systems Operational
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Copyright Line -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <p>&copy; 2026 ApexOps</p>
+        <p>All Systems Operational</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- VANILLA JAVASCRIPT LOGIC (INTEGRATED WITH BACKEND API) -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // ─── 1. Modal Toggle Elements ──────────────────────
+      const modal = document.getElementById('help-desk-modal');
+      const openBtn = document.getElementById('open-help-btn');
+      const closeBtn = document.getElementById('close-help-btn');
+      const dismissBtn = document.getElementById('dismiss-help-btn');
+
+      const openModal = () => modal.showModal();
+      const closeModal = () => modal.close();
+
+      openBtn.addEventListener('click', openModal);
+      closeBtn.addEventListener('click', closeModal);
+      dismissBtn.addEventListener('click', closeModal);
+
+      // Close modal when clicking on backdrop
+      modal.addEventListener('click', (e) => {
+        const dialogDimensions = modal.getBoundingClientRect();
+        if (
+          e.clientX < dialogDimensions.left ||
+          e.clientX > dialogDimensions.right ||
+          e.clientY < dialogDimensions.top ||
+          e.clientY > dialogDimensions.bottom
+        ) {
+          modal.close();
+        }
+      });
+
+      // ─── 2. Accordion Functionality inside Modal ───────
+      const accordionHeaders = modal.querySelectorAll('.accordion-header');
+      accordionHeaders.forEach(header => {
+        header.addEventListener('click', () => {
+          const content = header.nextElementSibling;
+          const arrow = header.querySelector('svg');
+          const isCurrentlyExpanded = !content.classList.contains('hidden');
+
+          // Close all items
+          modal.querySelectorAll('.accordion-content').forEach(c => c.classList.add('hidden'));
+          modal.querySelectorAll('.accordion-header svg').forEach(a => a.classList.remove('rotate-180'));
+
+          // Toggle clicked item
+          if (!isCurrentlyExpanded) {
+            content.classList.remove('hidden');
+            arrow.classList.add('rotate-180');
+          }
+        });
+      });
+
+      // ─── 3. Lead Form → Backend API (/api/leads) ──────
+      const form = document.getElementById('lead-form');
+      const submitBtn = document.getElementById('submit-btn');
+      const statusDiv = document.getElementById('form-status');
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
+
+        // Collect form data
+        const payload = {
+          name: document.getElementById('name').value,
+          email: document.getElementById('email').value,
+          company_size: document.getElementById('company-size').value,
+          bottleneck: document.getElementById('bottleneck').value,
+        };
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Submitting...';
+        statusDiv.className = 'hidden';
+
+        try {
+          const res = await fetch('/api/leads', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+
+          const data = await res.json();
+
+          if (res.ok && data.success) {
+            submitBtn.textContent = 'Request Received ✓';
+            statusDiv.className = 'text-xs text-center p-3 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200 block';
+            statusDiv.textContent = data.message;
+            form.reset();
+
+            setTimeout(() => {
+              submitBtn.disabled = false;
+              submitBtn.textContent = 'Audit My Workflow';
+            }, 3000);
+          } else {
+            throw new Error(data.error || 'Submission failed');
+          }
+        } catch (err) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Audit My Workflow';
+          statusDiv.className = 'text-xs text-center p-3 rounded-md bg-red-50 text-red-800 border border-red-200 block';
+          statusDiv.textContent = err.message || 'Something went wrong. Please try again.';
+        }
+      });
+
+      // ─── 4. Ticket Form → Backend API (/api/tickets) ──
+      const ticketForm = document.getElementById('ticket-form');
+      const ticketStatus = document.getElementById('ticket-status');
+
+      if (ticketForm) {
+        ticketForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+
+          const payload = {
+            name: ticketForm.querySelector('[name="name"]').value,
+            email: ticketForm.querySelector('[name="email"]').value,
+            subject: ticketForm.querySelector('[name="subject"]').value,
+            message: ticketForm.querySelector('[name="message"]').value,
+          };
+
+          const btn = ticketForm.querySelector('button[type="submit"]');
+          btn.disabled = true;
+          btn.textContent = 'Submitting...';
+          ticketStatus.className = 'hidden';
+
+          try {
+            const res = await fetch('/api/tickets', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload),
+            });
+
+            const data = await res.json();
+
+            if (res.ok && data.success) {
+              btn.textContent = 'Ticket Created ✓';
+              ticketStatus.className = 'text-xs text-center p-2 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200 block';
+              ticketStatus.textContent = `${data.message} (ID: ${data.ticket_id.slice(0, 8)}…)`;
+              ticketForm.reset();
+
+              setTimeout(() => {
+                btn.disabled = false;
+                btn.textContent = 'Submit Ticket';
+              }, 3000);
+            } else {
+              throw new Error(data.error || 'Submission failed');
+            }
+          } catch (err) {
+            btn.disabled = false;
+            btn.textContent = 'Submit Ticket';
+            ticketStatus.className = 'text-xs text-center p-2 rounded-md bg-red-50 text-red-800 border border-red-200 block';
+            ticketStatus.textContent = err.message || 'Something went wrong. Please try again.';
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>
