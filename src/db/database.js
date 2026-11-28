@@ -1,19 +1,21 @@
 // ─────────────────────────────────────────────────────────
-//  DATABASE SETUP (SQLite via better-sqlite3)
+//  DATABASE SETUP (Built-in node:sqlite)
 // ─────────────────────────────────────────────────────────
-//  Creates an on-disk SQLite database with three tables:
-//    • leads        – workflow audit form submissions
-//    • tickets      – help desk support tickets
-//    • ticket_replies – admin replies to tickets
+//  Uses Node's built-in SQLite module (zero native build
+//  needed, compatible with Node 24/26 & Vercel).
+//  On Vercel, uses /tmp because the deployment root is read-only.
 
 const path = require('path');
-const Database = require('better-sqlite3');
+const { DatabaseSync } = require('node:sqlite');
 
-const DB_PATH = path.join(__dirname, '..', '..', 'apexops.db');
-const db = new Database(DB_PATH);
+const DB_PATH = process.env.VERCEL
+  ? '/tmp/apexops.db'
+  : path.join(__dirname, '..', '..', 'apexops.db');
+
+const db = new DatabaseSync(DB_PATH);
 
 // Enable WAL mode for better concurrent read performance
-db.pragma('journal_mode = WAL');
+db.exec('PRAGMA journal_mode = WAL;');
 
 // ── Create tables if they don't exist ──────────────────
 

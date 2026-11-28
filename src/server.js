@@ -97,9 +97,10 @@ app.use((err, req, res, _next) => {
   res.status(500).json({ error: 'Internal server error' });
 });
 
-// ── Start Server ──────────────────────────────────────
-app.listen(PORT, () => {
-  console.log(`
+// ── Start Server (local / standalone) ─────────────────
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`
   ╔════════════════════════════════════════╗
   ║   🚀  ApexOps Server Running          ║
   ║                                        ║
@@ -109,4 +110,7 @@ app.listen(PORT, () => {
   ║   Health:    http://localhost:${PORT}/api/health ║
   ╚════════════════════════════════════════╝
   `);
-});
+  });
+}
+
+module.exports = app;
