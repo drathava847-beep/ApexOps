@@ -90,7 +90,7 @@
     @media (max-width: 720px) {
       .site-header { padding: 8px; }
       .site-nav { padding: 0 12px; }
-      .nav-links > a:not(.primary-btn) { display: none; }
+      .nav-links > a:not(.primary-btn):not(.login-nav-btn) { display: none; }
       .nav-links { gap: 4px; }
       .hero-section { padding: 54px 0 36px; }
       .hero-title { font-size: clamp(2.55rem, 13vw, 4rem); }
@@ -130,6 +130,9 @@
           </svg>
           Help Desk
         </button>
+        <a href="/login" class="login-nav-btn inline-flex items-center justify-center px-3.5 py-2 text-sm font-semibold text-[#2563eb] bg-[#f4f7ff] border border-[#d9e3f5] hover:bg-[#e8efff] rounded-md transition-colors">
+          Log In
+        </a>
         <a href="#contact-section" class="primary-btn inline-flex items-center justify-center px-4 py-2 text-sm font-semibold text-white rounded-md transition-colors shadow-sm">
           Book Consultation
         </a>
@@ -143,12 +146,6 @@
     <section class="hero-section relative">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="hero-copy">
-          
-          <!-- Status Pill -->
-          <div class="hero-kicker inline-flex items-center gap-2 px-3 py-1 rounded-full border text-xs font-semibold mb-6">
-            <span class="w-2 h-2 rounded-full bg-[#f59e0b]"></span>
-            Business Workflow Automation
-          </div>
 
           <!-- Headline -->
           <h1 class="hero-title font-extrabold text-[#0f172a] mb-6">
@@ -217,7 +214,6 @@
     <section id="services-grid" class="service-section">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="section-intro">
-          <p class="section-label mb-4">BUSINESS WORKFLOW AUTOMATION</p>
           <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-[#0f172a] mb-4">Turn repetitive operations into automated workflows.</h2>
           <p class="text-[#475569] text-base leading-relaxed">From system integrations to reporting and client onboarding, ApexOps connects the tools your team already uses and removes manual work.</p>
         </div>
@@ -492,7 +488,7 @@
         <div class="pt-2">
           <p class="text-xs text-[#475569]">
             Need immediate architecture consultation? Contact direct engineering support at: 
-            <a href="mailto:support@apexops.demo" class="font-semibold text-[#0d9488] hover:underline">support@apexops.demo</a>
+            <a href="mailto:seenaa2026@gmail.com" class="font-semibold text-[#0d9488] hover:underline">seenaa2026@gmail.com</a>
           </p>
         </div>
 
@@ -528,15 +524,11 @@
           </p>
         </div>
 
-        <!-- Navigation Anchors & Status Indicator -->
+        <!-- Navigation Anchors -->
         <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6 sm:gap-8 text-xs text-slate-400 font-medium">
           <a href="#services-grid" class="hover:text-white transition-colors">Services</a>
           <a href="#contact-section" class="hover:text-white transition-colors">Contact</a>
           <a href="#help-desk-modal" onclick="document.getElementById('help-desk-modal').showModal(); return false;" class="hover:text-white transition-colors">Help Desk</a>
-          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-slate-800 border border-slate-700 text-slate-300">
-            <span class="w-2 h-2 rounded-full bg-[#f59e0b]"></span>
-            All Systems Operational
-          </div>
         </div>
 
       </div>
@@ -544,7 +536,6 @@
       <!-- Copyright Line -->
       <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
         <p>&copy; 2026 ApexOps</p>
-        <p>All Systems Operational</p>
       </div>
     </div>
   </footer>

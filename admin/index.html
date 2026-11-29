@@ -151,7 +151,7 @@
         const data = await res.json();
         const el = document.getElementById('health-indicator');
         if (data.status === 'operational') {
-          el.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500"></span> All Systems Operational';
+          el.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500"></span> API Connected';
           el.classList.replace('text-slate-500', 'text-emerald-700');
         }
       } catch (_) {}
